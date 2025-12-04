@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Step 1: Initial Button */
+        #step1Button {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        #step1Button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        #step1Button.hidden {
+            display: none;
+        }
+
+        /* Step 2: Cake */
+        #cake {
+            display: none;
+            position: relative;
+            width: 300px;
+            height: 300px;
+            z-index: 5;
+        }
+
+        #cake.show {
+            display: block;
+        }
+
+        /* Cake SVG Styling */
+        .cake-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Candles */
+        .candle {
+            transform-origin: bottom center;
+            transition: all 0.3s ease;
+        }
+
+        .candle.blow {
+            animation: blowAway 1s ease-in forwards;
+        }
+
+        @keyframes blowAway {
+            0% {
+                opacity: 1;
+                transform: rotateZ(0deg) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: rotateZ(20deg) translateY(-200px);
+            }
+        }
+
+        /* Flame */
+        .flame {
+            animation: flicker 0.4s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Step 3 & 4 & 5: Overlay Button */
+        #blowButton, #giftButton {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 20;
+            display: none;
+        }
+
+        #blowButton.show, #giftButton.show {
+            display: block;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        #blowButton:hover, #giftButton:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Step 5: Message Box */
+        #messageBox {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            width: 90%;
+            z-index: 100;
+            display: none;
+            text-align: center;
+        }
+
+        #messageBox.show {
+            display: block;
+            animation: messageAppear 0.5s ease;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        #birthdayTitle {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            display: none;
+            animation: slideDown 0.6s ease;
+        }
+
+        #birthdayTitle.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #messageText {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="step1Button">Click for your birthday surprise ❤️🎁</button>
+
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <div id="birthdayTitle">Happy Birthday Mayimaa!!! 🎉</div>
+            <div id="cake">
+            <svg class="cake-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- White plate base -->
+                <ellipse cx="200" cy="550" rx="160" ry="40" fill="#FFFFFF" stroke="#F0F0F0" stroke-width="2"/>
+                <ellipse cx="200" cy="545" rx="155" ry="38" fill="#FAFAFA"/>
+                
+                <!-- Shadow -->
+                <ellipse cx="200" cy="560" rx="140" ry="25" fill="#00000015"/>
+                
+                <!-- BOTTOM LAYER - Cyan/Turquoise with Purple Drip -->
+                <ellipse cx="200" cy="480" rx="140" ry="38" fill="#00BCD4"/>
+                <rect x="60" y="350" width="280" height="130" fill="#00BCD4"/>
+                <ellipse cx="200" cy="350" rx="140" ry="36" fill="#0097A7"/>
+                
+                <!-- Purple drip stripes on bottom -->
+                <rect x="70" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="110" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="150" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="190" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="230" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="270" y="350" width="12" height="130" fill="#7B1FA2"/>
+                <rect x="310" y="350" width="12" height="130" fill="#7B1FA2"/>
+                
+                <!-- Purple border bottom layer -->
+                <rect x="55" y="345" width="290" height="8" fill="#7B1FA2"/>
+                
+                <!-- Colorful pearl garland on bottom -->
+                <circle cx="80" cy="365" r="8" fill="#FFD700"/>
+                <circle cx="110" cy="363" r="8" fill="#FF6B6B"/>
+                <circle cx="140" cy="365" r="8" fill="#4ECDC4"/>
+                <circle cx="170" cy="363" r="8" fill="#FFD700"/>
+                <circle cx="200" cy="365" r="8" fill="#FF6B6B"/>
+                <circle cx="230" cy="363" r="8" fill="#4ECDC4"/>
+                <circle cx="260" cy="365" r="8" fill="#FFD700"/>
+                <circle cx="290" cy="363" r="8" fill="#FF6B6B"/>
+                <circle cx="320" cy="365" r="8" fill="#4ECDC4"/>
+                
+                <!-- TOP LAYER - Cyan with Colorful Decorations -->
+                <ellipse cx="200" cy="260" rx="125" ry="35" fill="#00BCD4"/>
+                <rect x="75" y="130" width="250" height="130" fill="#00BCD4"/>
+                <ellipse cx="200" cy="130" rx="125" ry="34" fill="#0097A7"/>
+                
+                <!-- Sparkly sprinkles on top -->
+                <circle cx="100" cy="150" r="3" fill="#FFD700"/>
+                <circle cx="130" cy="145" r="3" fill="#FFD700"/>
+                <circle cx="160" cy="152" r="3" fill="#FFD700"/>
+                <circle cx="190" cy="148" r="3" fill="#FFD700"/>
+                <circle cx="220" cy="151" r="3" fill="#FFD700"/>
+                <circle cx="250" cy="146" r="3" fill="#FFD700"/>
+                <circle cx="280" cy="150" r="3" fill="#FFD700"/>
+                <circle cx="310" cy="147" r="3" fill="#FFD700"/>
+                
+                <!-- Red ribbon bow on left -->
+                <ellipse cx="65" cy="240" rx="25" ry="35" fill="#FF4444"/>
+                <ellipse cx="45" cy="240" rx="20" ry="30" fill="#FF6666"/>
+                <ellipse cx="85" cy="240" rx="20" ry="30" fill="#FF6666"/>
+                <circle cx="65" cy="240" r="8" fill="#CC0000"/>
+                
+                <!-- Yellow ribbon bow on right -->
+                <ellipse cx="335" cy="240" rx="25" ry="35" fill="#FFD700"/>
+                <ellipse cx="315" cy="240" rx="20" ry="30" fill="#FFED4E"/>
+                <ellipse cx="355" cy="240" rx="20" ry="30" fill="#FFED4E"/>
+                <circle cx="335" cy="240" r="8" fill="#FFA500"/>
+                
+                <!-- Colorful balls decoration left side -->
+                <circle cx="40" cy="180" r="12" fill="#FF4444"/>
+                <circle cx="30" cy="220" r="14" fill="#4169E1"/>
+                <circle cx="38" cy="260" r="13" fill="#FFD700"/>
+                <circle cx="55" cy="290" r="12" fill="#FF1493"/>
+                <circle cx="45" cy="160" r="11" fill="#00CED1"/>
+                
+                <!-- Colorful balls decoration right side -->
+                <circle cx="360" cy="180" r="12" fill="#FFD700"/>
+                <circle cx="370" cy="220" r="14" fill="#FF1493"/>
+                <circle cx="362" cy="260" r="13" fill="#4169E1"/>
+                <circle cx="345" cy="290" r="12" fill="#00CED1"/>
+                <circle cx="355" cy="160" r="11" fill="#FF4444"/>
+                
+                <!-- CANDLES - Colorful striped and solid -->
+                <!-- Yellow Candle 1 -->
+                <g class="candle" id="candle1">
+                    <rect x="130" y="40" width="16" height="60" fill="#FFD700" rx="3"/>
+                    <rect x="135" y="45" width="6" height="50" fill="#FFA500" opacity="0.6"/>
+                    <g class="flame">
+                        <path d="M 138 38 Q 133 15, 138 -5 Q 143 15, 138 38" fill="#FFD700"/>
+                        <path d="M 138 35 Q 135 20, 138 0 Q 141 20, 138 35" fill="#FFA500"/>
+                    </g>
+                </g>
+                
+                <!-- Cyan Candle 2 -->
+                <g class="candle" id="candle2">
+                    <rect x="165" y="25" width="16" height="75" fill="#00BCD4" rx="3"/>
+                    <rect x="170" y="30" width="6" height="65" fill="#0097A7" opacity="0.6"/>
+                    <g class="flame">
+                        <path d="M 173 23 Q 168 -5, 173 -35 Q 178 -5, 173 23" fill="#FFD700"/>
+                        <path d="M 173 20 Q 170 0, 173 -28 Q 176 0, 173 20" fill="#FFA500"/>
+                    </g>
+                </g>
+                
+                <!-- Red Candle 3 (striped) -->
+                <g class="candle" id="candle3">
+                    <rect x="200" y="35" width="16" height="55" fill="#FF4444" rx="3"/>
+                    <rect x="205" y="35" width="6" height="55" fill="#FFCCCB" opacity="0.7"/>
+                    <rect x="200" y="40" width="16" height="3" fill="#FFFFFF" opacity="0.8"/>
+                    <rect x="200" y="48" width="16" height="3" fill="#FFFFFF" opacity="0.8"/>
+                    <rect x="200" y="56" width="16" height="3" fill="#FFFFFF" opacity="0.8"/>
+                    <g class="flame">
+                        <path d="M 208 33 Q 203 5, 208 -20 Q 213 5, 208 33" fill="#FFD700"/>
+                        <path d="M 208 30 Q 205 10, 208 -15 Q 211 10, 208 30" fill="#FFA500"/>
+                    </g>
+                </g>
+                
+                <!-- Orange Candle 4 -->
+                <g class="candle" id="candle4">
+                    <rect x="235" y="30" width="16" height="70" fill="#FF8C00" rx="3"/>
+                    <rect x="240" y="35" width="6" height="60" fill="#FFB347" opacity="0.6"/>
+                    <g class="flame">
+                        <path d="M 243 28 Q 238 0, 243 -28 Q 248 0, 243 28" fill="#FFD700"/>
+                        <path d="M 243 25 Q 240 5, 243 -22 Q 246 5, 243 25" fill="#FFA500"/>
+                    </g>
+                </g>
+                
+                <!-- Striped Candle 5 (red/white) -->
+                <g class="candle" id="candle5">
+                    <rect x="270" y="42" width="16" height="50" fill="#FF4444" rx="3"/>
+                    <rect x="275" y="42" width="6" height="50" fill="#FFCCCB" opacity="0.7"/>
+                    <rect x="270" y="45" width="16" height="2" fill="#FFFFFF" opacity="0.9"/>
+                    <rect x="270" y="52" width="16" height="2" fill="#FFFFFF" opacity="0.9"/>
+                    <rect x="270" y="59" width="16" height="2" fill="#FFFFFF" opacity="0.9"/>
+                    <g class="flame">
+                        <path d="M 278 40 Q 273 15, 278 -8 Q 283 15, 278 40" fill="#FFD700"/>
+                        <path d="M 278 37 Q 275 20, 278 -3 Q 281 20, 278 37" fill="#FFA500"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <button id="blowButton">Blow the candles 💨🕯️</button>
+        <button id="giftButton">There's something for you baby ✨</button>
+    </div>
+    </div>
+
+    <div id="messageBox">
+        <div id="messageText"></div>
+    </div>
+
+    <script>
+        const step1Button = document.getElementById('step1Button');
+        const cake = document.getElementById('cake');
+        const blowButton = document.getElementById('blowButton');
+        const giftButton = document.getElementById('giftButton');
+        const messageBox = document.getElementById('messageBox');
+        const messageText = document.getElementById('messageText');
+
+        const message = "Happy Birthday, Mayimaaa ❤️✨ You donkeyy, you know we don't talk every day, we don't need long calls or daily updates, but somehow our vibe stays the same no matter how much time passes. We bully each other like enemies, laugh like kids, and love each other like family. You're that one friend who knows me better than anyone else, even the things I don't say out loud. With you, everything feels easy and real. Thank you for staying the same, for choosing me again and again in your own chaotic way. I love you so much, ra… and I hope this year brings you all the happiness, drama-free days, and success you deserve. Happiest birthday, my forever donkey and forever special friend. ❤️🎂";
+
+        // Step 1: Click initial button
+        step1Button.addEventListener('click', () => {
+            step1Button.classList.add('hidden');
+            // Step 2: Show title and cake
+            document.getElementById('birthdayTitle').classList.add('show');
+            cake.classList.add('show');
+            
+            // Step 3: After 5 seconds, show blow button
+            setTimeout(() => {
+                blowButton.classList.add('show');
+            }, 5000);
+        });
+
+        // Step 4: Blow candles
+        blowButton.addEventListener('click', () => {
+            blowButton.classList.remove('show');
+            
+            const candles = [
+                document.getElementById('candle1'),
+                document.getElementById('candle2'),
+                document.getElementById('candle3'),
+                document.getElementById('candle4'),
+                document.getElementById('candle5')
+            ];
+            
+            candles.forEach(candle => {
+                candle.classList.add('blow');
+            });
+            
+            // Show gift button after candles blow away
+            setTimeout(() => {
+                giftButton.classList.add('show');
+            }, 1000);
+        });
+
+        // Step 5: Show message with typewriter effect
+        giftButton.addEventListener('click', () => {
+            giftButton.classList.remove('show');
+            messageBox.classList.add('show');
+            
+            typeMessage(message, messageText);
+        });
+
+        // Typewriter effect
+        function typeMessage(text, element) {
+            element.textContent = '';
+            let index = 0;
+            
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 50);
+                }
+            }
+            
+            type();
+        }
+    </script>
+</body>
+</html>
